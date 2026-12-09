@@ -70,11 +70,9 @@ def disable_draft_module_sharing() -> None:
     the first generation, and CUDA graphs capture drafter-owned storage.
 
     ``_should_share`` is defined in the eagle utils module and imported by
-    value into the dflash utils module, so each module's global is rebound
-    individually. On vLLM 0.35 dspark calls the eagle helpers directly, so its
-    rebind is a harmless no-op kept for older layouts. The eagle3 proposer
-    also decides through ``eagle_utils._should_share`` since vLLM 0.34 removed
-    the legacy ``SpecDecodeBaseProposer`` and its separate embedding check.
+    value into the dspark/dflash utils modules, so each module's global must
+    be rebound individually. The eagle3 proposer decides through
+    ``eagle_utils._should_share`` too.
 
     Must run before engine creation (drafter load and CUDA-graph capture).
     """
