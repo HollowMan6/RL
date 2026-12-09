@@ -1336,7 +1336,6 @@ def test_resolve_enable_prefix_caching_uses_cuda_capability_for_auto(monkeypatch
     assert _resolve_enable_prefix_caching({}) is False
 
 
-
 def test_engine_defaults_kept_from_vllm_033():
     assert _engine_defaults_kept_from_vllm_033({}) == {
         "enable_extensible_kv_cache": False,

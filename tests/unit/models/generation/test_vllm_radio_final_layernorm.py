@@ -400,9 +400,7 @@ def test_composed_native_vision_refit(
         layer.attention.proj = nn.Linear(4, 4).bfloat16()
         radio.encoder.layer = nn.ModuleList([layer])
         radio.embeddings = nn.Module()
-        radio.embeddings.video_patch_projection = nn.Linear(
-            4, 4, bias=False
-        ).bfloat16()
+        radio.embeddings.video_patch_projection = nn.Linear(4, 4, bias=False).bfloat16()
         model.vision_model = radio
         DummyModelLoader(LoadConfig(load_format="dummy")).load_weights(model, config)
         expected = {name: param.clone() for name, param in model.named_parameters()}

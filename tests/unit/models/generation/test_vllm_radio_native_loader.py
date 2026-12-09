@@ -37,23 +37,73 @@ def mapper():
     ("checkpoint_name", "vllm_name", "shard_id"),
     [
         # Automodel main: transformers-native names.
-        ("encoder.layer.0.attention.attention.query.weight", "encoder.layer.0.attention.qkv.weight", "q"),
-        ("encoder.layer.0.attention.attention.key.weight", "encoder.layer.0.attention.qkv.weight", "k"),
-        ("encoder.layer.0.attention.attention.value.weight", "encoder.layer.0.attention.qkv.weight", "v"),
-        ("encoder.layer.0.attention.output.dense.weight", "encoder.layer.0.attention.proj.weight", None),
-        ("encoder.layer.0.layer_scale1.lambda1", "encoder.layer.0.layer_scale1.lambda1", None),
-        ("embeddings.patch_projection.weight", "embeddings.patch_projection.weight", None),
+        (
+            "encoder.layer.0.attention.attention.query.weight",
+            "encoder.layer.0.attention.qkv.weight",
+            "q",
+        ),
+        (
+            "encoder.layer.0.attention.attention.key.weight",
+            "encoder.layer.0.attention.qkv.weight",
+            "k",
+        ),
+        (
+            "encoder.layer.0.attention.attention.value.weight",
+            "encoder.layer.0.attention.qkv.weight",
+            "v",
+        ),
+        (
+            "encoder.layer.0.attention.output.dense.weight",
+            "encoder.layer.0.attention.proj.weight",
+            None,
+        ),
+        (
+            "encoder.layer.0.layer_scale1.lambda1",
+            "encoder.layer.0.layer_scale1.lambda1",
+            None,
+        ),
+        (
+            "embeddings.patch_projection.weight",
+            "embeddings.patch_projection.weight",
+            None,
+        ),
         # Automodel r0.6.0: native suffixes under the legacy block prefix.
-        ("radio_model.model.blocks.0.attention.attention.query.weight", "encoder.layer.0.attention.qkv.weight", "q"),
-        ("radio_model.model.blocks.0.attn.proj.weight", "encoder.layer.0.attention.proj.weight", None),
-        ("radio_model.model.blocks.0.layer_scale2.lambda1", "encoder.layer.0.layer_scale2.lambda1", None),
+        (
+            "radio_model.model.blocks.0.attention.attention.query.weight",
+            "encoder.layer.0.attention.qkv.weight",
+            "q",
+        ),
+        (
+            "radio_model.model.blocks.0.attn.proj.weight",
+            "encoder.layer.0.attention.proj.weight",
+            None,
+        ),
+        (
+            "radio_model.model.blocks.0.layer_scale2.lambda1",
+            "encoder.layer.0.layer_scale2.lambda1",
+            None,
+        ),
         # Legacy remote-code names.
-        ("radio_model.model.blocks.0.attn.qkv.weight", "encoder.layer.0.attention.qkv.weight", None),
-        ("radio_model.model.blocks.0.ls1", "encoder.layer.0.layer_scale1.lambda1", None),
-        ("radio_model.model.patch_generator.pos_embed", "embeddings.position_embedding", None),
+        (
+            "radio_model.model.blocks.0.attn.qkv.weight",
+            "encoder.layer.0.attention.qkv.weight",
+            None,
+        ),
+        (
+            "radio_model.model.blocks.0.ls1",
+            "encoder.layer.0.layer_scale1.lambda1",
+            None,
+        ),
+        (
+            "radio_model.model.patch_generator.pos_embed",
+            "embeddings.position_embedding",
+            None,
+        ),
     ],
 )
-def test_vllm_radio_mapper_maps_refit_names(mapper, checkpoint_name, vllm_name, shard_id):
+def test_vllm_radio_mapper_maps_refit_names(
+    mapper, checkpoint_name, vllm_name, shard_id
+):
     assert mapper._map_name_with_shard(checkpoint_name) == (vllm_name, shard_id)
 
 

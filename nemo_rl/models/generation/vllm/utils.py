@@ -128,9 +128,7 @@ def extract_generation_logprobs(
 
 def _flat_logprob_arrays(
     logprobs: Any,
-) -> (
-    tuple[Sequence[int], Sequence[int], Sequence[int], Sequence[float]] | None
-):
+) -> tuple[Sequence[int], Sequence[int], Sequence[int], Sequence[float]] | None:
     """Return vLLM ``FlatLogprobs``' columns, or ``None`` for per-position mappings.
 
     Indexing a ``FlatLogprobs`` position builds a dict of ``Logprob`` objects,

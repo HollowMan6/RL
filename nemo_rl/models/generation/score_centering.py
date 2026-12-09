@@ -183,12 +183,12 @@ def extract_flat_score_centering_samples(
         )
     # A full slice reads each column in one call: vLLM 0.35's columns are
     # sequence views that would otherwise convert element by element.
-    token_ids = torch.tensor(
-        flat.token_ids[:], dtype=torch.int64, device="cpu"
-    ).view(num_generated, width)
-    logprobs = torch.tensor(
-        flat.logprobs[:], dtype=torch.float32, device="cpu"
-    ).view(num_generated, width)
+    token_ids = torch.tensor(flat.token_ids[:], dtype=torch.int64, device="cpu").view(
+        num_generated, width
+    )
+    logprobs = torch.tensor(flat.logprobs[:], dtype=torch.float32, device="cpu").view(
+        num_generated, width
+    )
     if (
         (token_ids < 0).any()
         or (token_ids > torch.iinfo(torch.int32).max).any()
