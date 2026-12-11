@@ -3442,6 +3442,7 @@ def test_configure_generation_config_keeps_real_quant_export_on_cpu() -> None:
     vllm_config = deepcopy(basic_vllm_test_config)
     vllm_config["real_quant"] = True
     vllm_config["real_quant_export_cpu_offload"] = True
+    vllm_config["real_quant_refit_sync_every"] = 1
 
     configured = configure_generation_config(
         vllm_config, MagicMock(pad_token_id=0, eos_token_id=1)
@@ -3457,6 +3458,7 @@ def test_configure_generation_config_keeps_real_quant_export_on_gpu(
     vllm_config = deepcopy(basic_vllm_test_config)
     vllm_config["real_quant"] = True
     vllm_config["real_quant_export_cpu_offload"] = False
+    vllm_config["real_quant_refit_sync_every"] = 1
     vllm_config["colocated"]["enabled"] = colocated
 
     configured = configure_generation_config(
@@ -3524,6 +3526,7 @@ def test_configure_generation_config_rejects_gpu_export_without_colocated_config
     vllm_config = deepcopy(basic_vllm_test_config)
     vllm_config["real_quant"] = True
     vllm_config["real_quant_export_cpu_offload"] = False
+    vllm_config["real_quant_refit_sync_every"] = 1
     del vllm_config["colocated"]
 
     with pytest.raises(ValueError, match="CUDA-IPC or non-colocated collective"):
@@ -3541,6 +3544,7 @@ def test_configure_generation_config_rejects_gpu_export_for_explicit_refit_trans
     vllm_config = deepcopy(basic_vllm_test_config)
     vllm_config["real_quant"] = True
     vllm_config["real_quant_export_cpu_offload"] = False
+    vllm_config["real_quant_refit_sync_every"] = 1
     vllm_config["refit_transport"] = refit_transport
     vllm_config["colocated"]["enabled"] = colocated
 
